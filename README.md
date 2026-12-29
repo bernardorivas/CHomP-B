@@ -1,12 +1,29 @@
 # CHomP-B
 
+[![Tests](https://github.com/bernardorivas/CHomP-B/actions/workflows/ci.yml/badge.svg)](https://github.com/bernardorivas/CHomP-B/actions/workflows/ci.yml)
+
 This experimental C++14 library computes flow components, cubical chains, homology, induced maps and filtered connection matrices. Version 0.4 adds filtered cubical Morse matching on DSGRN rook grids and ordinary cubical pairs. It has an optional Python interface. Exact integer routines use the header-only Boost.Multiprecision library. The graph and prime-field headers require only the standard library.
 
-The [dependency graph](docs/dependencies.md) shows where DSGRN and CMGDB use CHomP-B. The Python distribution is `chomp-b`, the import and C++ namespace are `chomp_b`, and the CMake package is `CHomPB`. Rebuild existing consumers against the renamed headers. DSGRN accepts the previous backend name `flow` as an alias for `chomp_b`.
+The [dependency graph](docs/dependencies.md) shows how DSGRN uses CHomP-B and how to analyze a cached CMGDB graph. The Python distribution is `chomp-b`, the import and C++ namespace are `chomp_b`, and the CMake package is `CHomPB`. DSGRN accepts the previous backend name `flow` as an alias for `chomp_b`.
 
 See the [matching report and timings](docs/matching.md) for the algorithm, verification and performance of the new DSGRN backend.
 
 Read the [integral homology report](docs/integral.md) for the torsion search and its limits, the [coefficient report](docs/coefficients.md) for prime-field results, the [graph implementation report](REPORT.md) for the first phase, the [compatibility study](docs/compatibility.md) for the mathematical conventions and the [PyCHomP regression notes](pychomp2/README.md) for two independent candidate patches.
+
+## Relationship to CHomP
+
+CHomP-B is an independent research library. It builds on the work of Shaun Harker and Marcio Gameiro on CHomP and PyCHomP. The [compatibility study](docs/compatibility.md) compares the cubical conventions and algorithms in [CMGDB’s copy of CHomP](https://github.com/bernardorivas/CMGDB/tree/00a94cde030b5fa1b5b893a24e818b168444cbf2/src/CMGDB/_cmgdb/include/chomp) and [PyCHomP 1.1.2](https://pypi.org/project/pychomp2/1.1.2/). CHomP-B builds independently of both.
+
+The [MIT license](LICENSE) preserves the original copyright notices. The two proposed PyCHomP patches carry the [PyCHomP license](pychomp2/LICENSE).
+
+## Get the source
+
+Run the build commands below from the repository root.
+
+```sh
+git clone https://github.com/bernardorivas/CHomP-B.git
+cd CHomP-B
+```
 
 ## Standalone C++
 
@@ -36,10 +53,10 @@ The path from component 2 to component 0 passes through the transient singleton 
 
 ## Python
 
-Install from this directory into an isolated environment. The extension is called `chomp_b`. It can coexist with `pychomp`. The default build requires Boost headers. To omit the integer routines pass `-Ccmake.define.CHOMP_B_INTEGRAL=OFF` to the installation command.
+Install into an isolated environment. The extension is called `chomp_b` and can coexist with `pychomp`. The default build requires Boost headers. To omit the integer routines, pass `-Ccmake.define.CHOMP_B_INTEGRAL=OFF` to the installation command and skip the winding example.
 
 ```sh
-uv pip install . pytest
+python -m pip install . pytest
 python -m pytest -q tests
 python examples/winding.py
 ```
@@ -154,15 +171,29 @@ The equivalent C++ entry points are in [Cubical.h](include/chomp_b/Cubical.h), [
 
 ## Both consumers
 
-These commands assume sibling `DSGRN` and `CMGDB` source trees, their native build dependencies, Python development headers, Boost serialization and thread libraries, and an activated virtual environment. Use Python 3.12 for the tested configuration. Run the CMake build outside either application checkout.
+The integration suite checks the cubical conventions and runs the Python tests against both installed applications. For a fresh checkout, clone the tested [DSGRN](https://github.com/bernardorivas/DSGRN/tree/3cbdd01d7feebc7ed53174c4e0d885a54c40adef) and [CMGDB](https://github.com/bernardorivas/CMGDB/tree/00a94cde030b5fa1b5b893a24e818b168444cbf2) revisions alongside CHomP-B.
 
 ```sh
-uv pip install . '../DSGRN[pychomp]' pybind11 pytest
-uv pip install ../CMGDB -Ccmake.define.CMGDB_USE_SHARED_SCC=ON
-python tools/check_copies.py
+git clone https://github.com/bernardorivas/DSGRN.git ../DSGRN
+git -C ../DSGRN switch --detach 3cbdd01d7feebc7ed53174c4e0d885a54c40adef
+git clone https://github.com/bernardorivas/CMGDB.git ../CMGDB
+git -C ../CMGDB switch --detach 00a94cde030b5fa1b5b893a24e818b168444cbf2
+```
+
+Use an activated Python 3.12 virtual environment with `uv`, the applications’ native build dependencies, Python development headers, a C++17 compiler and the Boost serialization and thread libraries.
+
+```sh
+uv pip install . '../DSGRN[pychomp]' ../CMGDB pybind11 pytest
 cmake -S . -B build/integration -DCHOMP_B_INTEGRATION=ON -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$(command -v python)"
 cmake --build build/integration -j2
 (cd build/integration && ctest --output-on-failure)
+```
+
+The public CMGDB revision exposes cached graphs through `csr_view()`. The [experimental native adapter](REPORT.md#cmgdb) was tested in a separate local checkout. CMake adds the `compare_scc` test only when that checkout supplies `tests/cpp/test_shared_scc.cpp`.
+
+The longer wall-label sweep checks scalar signs independently and compares multidimensional rook fields against the Python reference. The final command needs GNU `patch` and temporary build space. It leaves the installed package untouched.
+
+```sh
 python -B tools/check_wall_labels.py --extended
 python -B tools/check_rook_fields.py --extended
 python -B tools/check_network_torsion.py --extended
@@ -172,8 +203,6 @@ python -B tools/check_rook_torsion.py --sample 500 --compare-fields
 python -B pychomp2/check_candidates.py
 ```
 
-The integration suite compiles CMGDB's C++ comparison harness and the cubical probe. It also exercises the standalone binding against both installed packages. The longer wall-label sweep checks scalar signs independently and compares multidimensional rook fields against the Python reference. The final command needs GNU `patch` and temporary build space. It leaves the installed package untouched.
-
 ## Updating the copies
 
-Edit the canonical headers here. Run `python tools/check_copies.py` to list differences. Run `python tools/check_copies.py --update` only when intending to replace the listed copies. DSGRN carries the graph, grading, rook matching and prime-field headers. CMGDB carries only the component traversal and its license. The tool accepts `--dsgrn PATH` and `--cmgdb PATH` for other checkout locations. Rebuild the affected packages after updating their headers.
+This maintainer check requires the local CMGDB adapter. DSGRN carries the graph, grading, rook matching and prime-field headers. The adapter carries only the component traversal and its license. Edit the canonical headers here. Run `python tools/check_copies.py` to list differences. Run `python tools/check_copies.py --update` only when intending to replace the listed copies. The tool accepts `--dsgrn PATH` and `--cmgdb PATH` for other checkout locations. Rebuild the affected packages after updating their headers.

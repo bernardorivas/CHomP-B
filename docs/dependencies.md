@@ -9,26 +9,28 @@ The arrows show which code each consumer uses. The graph focuses on the Conleyâ€
 | Repository | Responsibility | How CHomP-B enters the build |
 |---|---|---|
 | CHomP-B | C++14 headers, Python bindings, verification and benchmarks | Owns the [canonical headers](../include/chomp_b). Its standalone Python distribution is `chomp-b`. |
-| DSGRN | Networks, parameters, wall labels, rook rules, pruning and public graph objects | Compiles [eight copied headers](../../DSGRN/src/DSGRN/_dsgrn/include/chomp_b) into its extension. |
-| CMGDB | Enclosures, grids, graph decomposition, index pairs and induced maps | Compiles [Components.h](../../CMGDB/src/CMGDB/_cmgdb/include/chomp_b/Components.h) for cached graphs when `CMGDB_USE_SHARED_SCC=ON`. The default is off. |
+| DSGRN | Networks, parameters, wall labels, rook rules, pruning and public graph objects | Compiles [eight copied headers](https://github.com/bernardorivas/DSGRN/tree/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/_dsgrn/include/chomp_b) into its extension. |
+| CMGDB | Enclosures, grids, graph decomposition, index pairs and induced maps | The public build exports cached graphs through `csr_view()`. A local adapter additionally compiles [Components.h](../include/chomp_b/Components.h) when `CMGDB_USE_SHARED_SCC=ON`. |
 
-Both applications build from their own source distributions. Neither needs `pip install chomp-b`. The [copy checker](../tools/check_copies.py) verifies all nine header copies and CMGDB's license copy. From this repository run `python tools/check_copies.py` when the three repositories are siblings. The [build guide](../README.md#both-consumers) gives the integration tests.
+Both applications build from their own source distributions. Neither needs `pip install chomp-b`. The [build guide](../README.md#both-consumers) gives the public revisions and integration tests. With the local CMGDB adapter, the [copy checker](../tools/check_copies.py) also verifies all nine header copies and CMGDB's license copy.
 
 ## What DSGRN uses
 
-[ConleyMorseGraph](../../DSGRN/src/DSGRN/Blowup/ComputeMorseGraph.py) accepts a parameter or raw wall labels. With no backend specified, DSGRN uses `chomp_b` without PyCHomP and `python` with it. Both native backends use the same [rook rules](../../DSGRN/src/DSGRN/_dsgrn/include/Phase/RookFieldMap.hpp), CHomP-B component traversal and order reduction, and DSGRN pruning.
+[ConleyMorseGraph](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/Blowup/ComputeMorseGraph.py) accepts a parameter or raw wall labels. With no backend specified, DSGRN uses `chomp_b` without PyCHomP and `python` with it. Both native backends use the same [rook rules](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/_dsgrn/include/Phase/RookFieldMap.hpp), CHomP-B component traversal and order reduction, and DSGRN pruning.
 
 - `backend="python"` constructs the graph in Python and invokes PyCHomP's grading and connection matrix routines.
 - `backend="cpp"` uses PyCHomP's C++ connection matrix, directly if the headers were present at build time or through PyCHomP's extension otherwise.
 - `backend="chomp_b"` uses CHomP-B for the filtered cubical matching and prime-field reduction. `backend="flow"` is a compatibility alias. The `prime` argument controls the ranks displayed on the graph. Use the standalone `chomp_b` module for integral homology.
 
-The [build](../../DSGRN/pyproject.toml) and [base installation](../../DSGRN/setup.py) have no PyCHomP requirement. In `chomp_b`, the [native graph](../../DSGRN/src/DSGRN/_dsgrn/RookGraphViews.cpp) stays in C++ from rook construction through [component traversal and matching](../../DSGRN/src/DSGRN/_dsgrn/include/Dynamics/RookConleyMorse.hpp). The [cubical objects](../../DSGRN/src/DSGRN/_dsgrn/RookCubical.cpp) provide the padded grid and grading. Query functions and both JSON formats also work without PyCHomP.
+The [build](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/pyproject.toml) and [base installation](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/setup.py) have no PyCHomP requirement. In `chomp_b`, the [native graph](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/_dsgrn/RookGraphViews.cpp) stays in C++ from rook construction through [component traversal and matching](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/_dsgrn/include/Dynamics/RookConleyMorse.hpp). The [cubical objects](https://github.com/bernardorivas/DSGRN/blob/3cbdd01d7feebc7ed53174c4e0d885a54c40adef/src/DSGRN/_dsgrn/RookCubical.cpp) provide the padded grid and grading. Query functions and both JSON formats also work without PyCHomP.
 
 Install `DSGRN[pychomp]` for the reference backends, `DSGRN.BlowupGraph`, `DSGRN.SubdomainGraph` and explicit conversions such as `DSGRN.Blowup.as_pychomp(graded)`. The optional dependency is `pychomp2==1.1.2`.
 
 ## What CMGDB uses
 
-CMGDB carries [its own CHomP](../../CMGDB/src/CMGDB/_cmgdb/include/chomp) for relative homology and induced maps. The [optional adapter](../../CMGDB/src/CMGDB/_cmgdb/include/database/GraphTheory.hpp) shares only strongly connected component traversal. Lazy graphs, abandoned caches and verbose builds use the original traversal. CMGDB has no PyCHomP dependency.
+CMGDB carries [its own CHomP](https://github.com/bernardorivas/CMGDB/tree/00a94cde030b5fa1b5b893a24e818b168444cbf2/src/CMGDB/_cmgdb/include/chomp) for relative homology and induced maps. Its [graph traversal](https://github.com/bernardorivas/CMGDB/blob/00a94cde030b5fa1b5b893a24e818b168444cbf2/src/CMGDB/_cmgdb/include/database/GraphTheory.hpp) runs independently of CHomP-B and PyCHomP. To analyze an existing cached graph in Python, call `chomp_b.csr_components(*map_graph.csr_view())`.
+
+The dashed arrow from CMGDB shows the [local C++ adapter](../REPORT.md#cmgdb). This experiment shares only the traversal of strongly connected components in cached graphs. Lazy graphs, abandoned caches and verbose builds use the original traversal.
 
 ## Inside CHomP-B
 
