@@ -1,0 +1,23 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "chomp-b"
+version = "0.4.0"
+description = "Native flow components, signed cubical chains, integral and prime-field homology"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.23"]
+
+[tool.scikit-build]
+wheel.packages = []
+
+[tool.scikit-build.cmake.define]
+CHOMP_B_PYTHON = "ON"
+BUILD_TESTING = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

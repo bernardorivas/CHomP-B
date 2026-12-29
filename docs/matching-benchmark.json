@@ -1,0 +1,1925 @@
+{
+  "python": "3.12.16 (main, Nov 11 2026, 00:15:59) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "affinity": [
+    3
+  ],
+  "packages": {
+    "DSGRN": "1.10.0",
+    "pychomp2": "1.1.2",
+    "chomp-flow": "0.4.0"
+  },
+  "parameter": 0,
+  "level": 3,
+  "prune_grad": true,
+  "sink_threshold": "none",
+  "cases": [
+    {
+      "name": "self-activation",
+      "spec": "X : X : E",
+      "calls_per_batch": 150,
+      "boxes": [
+        6
+      ],
+      "padded_cells": 12,
+      "top_cells": 6,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            0.25556054666666667,
+            0.2666938466666667,
+            0.2620891866666667,
+            0.2567998733333333,
+            0.2540658866666667,
+            0.2694245066666667
+          ],
+          "cpp": [
+            0.04984118,
+            0.04934985333333333,
+            0.048404513333333336,
+            0.04794918666666667,
+            0.04798385333333333,
+            0.04696918666666667
+          ],
+          "flow": [
+            0.03844454666666667,
+            0.03697188666666667,
+            0.036023893333333334,
+            0.03402056,
+            0.03543922,
+            0.03540989333333333
+          ]
+        },
+        "median_ms": {
+          "python": 0.25944453,
+          "cpp": 0.048194183333333335,
+          "flow": 0.035731556666666664
+        },
+        "speedups": {
+          "python/flow": 7.260935548381277,
+          "cpp/flow": 1.3487848789496717
+        }
+      },
+      "critical_counts": [
+        3,
+        2
+      ],
+      "pairs_by_degree": [
+        0,
+        3
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.0035013266666666667,
+              0.0028859933333333335,
+              0.003018653333333333,
+              0.002855326666666667,
+              0.002885326666666667,
+              0.0030053266666666668
+            ],
+            "matching": [
+              0.003030653333333333,
+              0.00297666,
+              0.003333326666666667,
+              0.0030666599999999997,
+              0.002971993333333333,
+              0.0030659933333333335
+            ]
+          },
+          "median_ms": {
+            "direct": 0.00294566,
+            "matching": 0.0030483233333333335
+          },
+          "speedups": {
+            "direct/matching": 0.9663213766693602
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.0031919866666666667,
+              0.003473326666666667,
+              0.003297326666666667,
+              0.003029986666666667,
+              0.00307466,
+              0.0029193266666666666
+            ],
+            "matching": [
+              0.003046653333333333,
+              0.003127326666666667,
+              0.0030633266666666666,
+              0.003035986666666667,
+              0.0029659933333333333,
+              0.00313332
+            ]
+          },
+          "median_ms": {
+            "direct": 0.0031333233333333335,
+            "matching": 0.0030549899999999996
+          },
+          "speedups": {
+            "direct/matching": 1.0256411095726448
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.0029873200000000003,
+              0.0030759933333333335,
+              0.0029759933333333333,
+              0.002932653333333333,
+              0.0029499866666666667,
+              0.004159319999999999
+            ],
+            "matching": [
+              0.0031579866666666665,
+              0.002987993333333333,
+              0.0029853266666666667,
+              0.002993326666666667,
+              0.00303866,
+              0.0029399933333333333
+            ]
+          },
+          "median_ms": {
+            "direct": 0.002981656666666667,
+            "matching": 0.00299066
+          },
+          "speedups": {
+            "direct/matching": 0.996989516249479
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.0038719866666666668,
+              0.00373132,
+              0.003642653333333333,
+              0.0037713200000000003,
+              0.00400332,
+              0.0036519866666666666
+            ],
+            "matching": [
+              0.0030273266666666666,
+              0.0032473266666666668,
+              0.0030639866666666666,
+              0.0029133266666666667,
+              0.00290732,
+              0.002875326666666667
+            ]
+          },
+          "median_ms": {
+            "direct": 0.0037513200000000003,
+            "matching": 0.002970326666666667
+          },
+          "speedups": {
+            "direct/matching": 1.2629317987471635
+          }
+        }
+      }
+    },
+    {
+      "name": "cycle-2",
+      "spec": "X : ~Y : E\nY : X : E",
+      "calls_per_batch": 60,
+      "boxes": [
+        6,
+        6
+      ],
+      "padded_cells": 144,
+      "top_cells": 36,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            1.4513521833333334,
+            1.4149189666666666,
+            1.4158822833333335,
+            1.58329345,
+            1.4751571,
+            1.4370022333333334
+          ],
+          "cpp": [
+            0.11789798333333333,
+            0.12570128333333333,
+            0.11408631666666666,
+            0.11836963333333334,
+            0.12744628333333333,
+            0.12687628333333334
+          ],
+          "flow": [
+            0.07042145,
+            0.07934141666666668,
+            0.07187811666666667,
+            0.07223978333333334,
+            0.0733481,
+            0.0777481
+          ]
+        },
+        "median_ms": {
+          "python": 1.4441772083333335,
+          "cpp": 0.12203545833333333,
+          "flow": 0.07279394166666667
+        },
+        "speedups": {
+          "python/flow": 19.839250015425964,
+          "cpp/flow": 1.6764507531705077
+        }
+      },
+      "critical_counts": [
+        7,
+        9,
+        3
+      ],
+      "pairs_by_degree": [
+        0,
+        29,
+        22
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.024428266666666667,
+              0.02467991666666667,
+              0.02772491666666667,
+              0.024556599999999998,
+              0.0245166,
+              0.023708266666666665
+            ],
+            "matching": [
+              0.008436633333333334,
+              0.007866633333333333,
+              0.008374966666666667,
+              0.008704983333333334,
+              0.007916633333333332,
+              0.007969966666666667
+            ]
+          },
+          "median_ms": {
+            "direct": 0.0245366,
+            "matching": 0.008172466666666666
+          },
+          "speedups": {
+            "direct/matching": 3.0023493518888626
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.02482158333333333,
+              0.025101583333333333,
+              0.026626583333333332,
+              0.025826599999999998,
+              0.02521658333333333,
+              0.02484825
+            ],
+            "matching": [
+              0.009196633333333332,
+              0.008081633333333333,
+              0.00853165,
+              0.008289983333333334,
+              0.008413316666666667,
+              0.00831665
+            ]
+          },
+          "median_ms": {
+            "direct": 0.025159083333333332,
+            "matching": 0.008364983333333333
+          },
+          "speedups": {
+            "direct/matching": 3.0076668811852585
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.026291583333333333,
+              0.060089816666666664,
+              0.05332816666666666,
+              0.02621658333333333,
+              0.02584825,
+              0.025811583333333332
+            ],
+            "matching": [
+              0.008249966666666667,
+              0.008396633333333334,
+              0.00870165,
+              0.00826665,
+              0.008189983333333333,
+              0.008181633333333334
+            ]
+          },
+          "median_ms": {
+            "direct": 0.02625408333333333,
+            "matching": 0.008258308333333334
+          },
+          "speedups": {
+            "direct/matching": 3.1791115412054722
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.06261315,
+              0.06756813333333334,
+              0.06618978333333334,
+              0.07028145,
+              0.06555646666666666,
+              0.0625248
+            ],
+            "matching": [
+              0.009524966666666667,
+              0.010934966666666667,
+              0.009864966666666667,
+              0.010059966666666666,
+              0.012551633333333333,
+              0.01042165
+            ]
+          },
+          "median_ms": {
+            "direct": 0.065873125,
+            "matching": 0.010240808333333334
+          },
+          "speedups": {
+            "direct/matching": 6.432414596178525
+          }
+        }
+      }
+    },
+    {
+      "name": "cycle-3",
+      "spec": "X : ~Z : E\nY : X : E\nZ : Y : E",
+      "calls_per_batch": 10,
+      "boxes": [
+        6,
+        6,
+        6
+      ],
+      "padded_cells": 1728,
+      "top_cells": 216,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            11.1001056,
+            11.3204549,
+            10.8742763,
+            10.8386464,
+            10.970726,
+            10.952246
+          ],
+          "cpp": [
+            0.644198,
+            0.644778,
+            0.6232080999999999,
+            0.638078,
+            0.6742179,
+            0.6930978000000001
+          ],
+          "flow": [
+            0.3817588,
+            0.38570879999999996,
+            0.36916879999999996,
+            0.3646689,
+            0.3729588,
+            0.3731988
+          ]
+        },
+        "median_ms": {
+          "python": 10.961486,
+          "cpp": 0.644488,
+          "flow": 0.3730788
+        },
+        "speedups": {
+          "python/flow": 29.381154865942534,
+          "cpp/flow": 1.727484917395467
+        }
+      },
+      "critical_counts": [
+        16,
+        31,
+        19,
+        3
+      ],
+      "pairs_by_degree": [
+        0,
+        200,
+        309,
+        122
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.4905885,
+              0.5004685,
+              0.4942385,
+              0.5004184,
+              0.4985385,
+              0.4916185
+            ],
+            "matching": [
+              0.0695398,
+              0.0697498,
+              0.0655298,
+              0.0653098,
+              0.0664598,
+              0.0699698
+            ]
+          },
+          "median_ms": {
+            "direct": 0.4963885,
+            "matching": 0.0679998
+          },
+          "speedups": {
+            "direct/matching": 7.299852352506919
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.5108984,
+              0.5234684000000001,
+              0.5179184,
+              0.5286884000000001,
+              0.4995684,
+              0.5060984000000001
+            ],
+            "matching": [
+              0.0715298,
+              0.07237969999999999,
+              0.0709198,
+              0.0680698,
+              0.0682797,
+              0.0748998
+            ]
+          },
+          "median_ms": {
+            "direct": 0.5144084,
+            "matching": 0.0712248
+          },
+          "speedups": {
+            "direct/matching": 7.222321438600037
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.5236784,
+              0.5182284,
+              0.5161884,
+              0.5078285,
+              0.5266283,
+              0.5327783
+            ],
+            "matching": [
+              0.0687798,
+              0.0719698,
+              0.0924297,
+              0.0666298,
+              0.0713998,
+              0.0724698
+            ]
+          },
+          "median_ms": {
+            "direct": 0.5209534,
+            "matching": 0.07168479999999999
+          },
+          "speedups": {
+            "direct/matching": 7.267278418855881
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              1.5359852,
+              1.5357653,
+              1.5228953,
+              1.5634151,
+              1.5119953000000002,
+              1.6927547
+            ],
+            "matching": [
+              0.1034697,
+              0.10645969999999999,
+              0.1052296,
+              0.1045596,
+              0.1079297,
+              0.1633995
+            ]
+          },
+          "median_ms": {
+            "direct": 1.5358752500000001,
+            "matching": 0.10584465
+          },
+          "speedups": {
+            "direct/matching": 14.51065547479254
+          }
+        }
+      }
+    },
+    {
+      "name": "terminal",
+      "spec": "X : Y : E\nY : ~X : E\nZ : (X)(~Y) : E",
+      "calls_per_batch": 10,
+      "boxes": [
+        8,
+        8,
+        4
+      ],
+      "padded_cells": 2048,
+      "top_cells": 256,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            17.117027,
+            12.2089322,
+            12.0325627,
+            12.1556923,
+            12.2086922,
+            11.8968531
+          ],
+          "cpp": [
+            0.7236978000000001,
+            0.7346077,
+            0.8623473,
+            0.7220778,
+            0.6956578,
+            0.7103578
+          ],
+          "flow": [
+            0.4308786,
+            0.40174879999999996,
+            0.39427870000000004,
+            0.4125787,
+            0.4079888,
+            0.3861688
+          ]
+        },
+        "median_ms": {
+          "python": 12.18219225,
+          "cpp": 0.7228878000000001,
+          "flow": 0.4048688
+        },
+        "speedups": {
+          "python/flow": 30.089234463114966,
+          "cpp/flow": 1.7854865576206418
+        }
+      },
+      "critical_counts": [
+        17,
+        33,
+        22,
+        5
+      ],
+      "pairs_by_degree": [
+        0,
+        239,
+        368,
+        142
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.5961081,
+              0.6086381,
+              0.620488,
+              0.6054181,
+              0.6043480999999999,
+              0.6003881999999999
+            ],
+            "matching": [
+              0.06464980000000001,
+              0.060989800000000004,
+              0.0654298,
+              0.0656198,
+              0.0676797,
+              0.0658198
+            ]
+          },
+          "median_ms": {
+            "direct": 0.6048830999999999,
+            "matching": 0.0655248
+          },
+          "speedups": {
+            "direct/matching": 9.231361255585671
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.6193780999999999,
+              0.6264381,
+              0.6257481,
+              0.628758,
+              0.6436881,
+              0.6264280999999999
+            ],
+            "matching": [
+              0.06564980000000001,
+              0.07051980000000001,
+              0.0700098,
+              0.0647498,
+              0.0725697,
+              0.0664498
+            ]
+          },
+          "median_ms": {
+            "direct": 0.6264331,
+            "matching": 0.06822980000000001
+          },
+          "speedups": {
+            "direct/matching": 9.181224333062678
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              0.6346181,
+              0.630968,
+              0.634038,
+              0.656088,
+              0.6156381,
+              0.657078
+            ],
+            "matching": [
+              0.0647598,
+              0.0650298,
+              0.08107969999999999,
+              0.0652398,
+              0.0665198,
+              0.0859497
+            ]
+          },
+          "median_ms": {
+            "direct": 0.6343280499999999,
+            "matching": 0.0658798
+          },
+          "speedups": {
+            "direct/matching": 9.628566723031945
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              1.940924,
+              1.9218341,
+              1.8825841,
+              1.8676641999999999,
+              1.948864,
+              1.9578138999999999
+            ],
+            "matching": [
+              0.1076297,
+              0.1081297,
+              0.10138960000000001,
+              0.1002197,
+              0.1060497,
+              0.10369969999999999
+            ]
+          },
+          "median_ms": {
+            "direct": 1.93137905,
+            "matching": 0.10487469999999999
+          },
+          "speedups": {
+            "direct/matching": 18.41606269195526
+          }
+        }
+      }
+    },
+    {
+      "name": "cycle-4",
+      "spec": "X : ~W : E\nY : X : E\nZ : Y : E\nW : Z : E",
+      "calls_per_batch": 2,
+      "boxes": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "padded_cells": 20736,
+      "top_cells": 1296,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            97.124249,
+            95.782603,
+            95.831103,
+            98.129246,
+            100.4313885,
+            98.625494
+          ],
+          "cpp": [
+            5.067034,
+            4.8943845,
+            5.0389345,
+            4.853335,
+            5.084034,
+            5.0662845
+          ],
+          "flow": [
+            2.3521925,
+            2.283293,
+            2.250143,
+            2.326643,
+            2.319643,
+            3.4035395
+          ]
+        },
+        "median_ms": {
+          "python": 97.6267475,
+          "cpp": 5.0526095,
+          "flow": 2.323143
+        },
+        "speedups": {
+          "python/flow": 42.0235635516195,
+          "cpp/flow": 2.1749024920118996
+        }
+      },
+      "critical_counts": [
+        38,
+        89,
+        73,
+        24,
+        3
+      ],
+      "pairs_by_degree": [
+        0,
+        1258,
+        2973,
+        2354,
+        622
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              8.105425,
+              8.3142245,
+              8.2214745,
+              7.856976,
+              8.2259745,
+              8.064825
+            ],
+            "matching": [
+              0.8337975,
+              0.7893475,
+              0.5756485,
+              0.5455485,
+              0.564698,
+              0.568748
+            ]
+          },
+          "median_ms": {
+            "direct": 8.16344975,
+            "matching": 0.57219825
+          },
+          "speedups": {
+            "direct/matching": 14.26682054689961
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              8.1889745,
+              7.990025,
+              7.936275,
+              7.813876,
+              8.100275,
+              8.1605245
+            ],
+            "matching": [
+              0.5578985,
+              0.559048,
+              0.5473985,
+              0.5316985,
+              0.548648,
+              0.5421985
+            ]
+          },
+          "median_ms": {
+            "direct": 8.04515,
+            "matching": 0.54802325
+          },
+          "speedups": {
+            "direct/matching": 14.680307815407467
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              8.1675245,
+              8.044625,
+              8.038825,
+              8.2032245,
+              8.405774,
+              8.5420735
+            ],
+            "matching": [
+              0.5621485,
+              0.571098,
+              0.5480485,
+              0.551098,
+              0.5677985,
+              0.5762985
+            ]
+          },
+          "median_ms": {
+            "direct": 8.1853745,
+            "matching": 0.5649735
+          },
+          "speedups": {
+            "direct/matching": 14.488068024429463
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              25.3954715,
+              24.6254235,
+              24.809173,
+              25.6176205,
+              26.1880685,
+              25.9814195
+            ],
+            "matching": [
+              0.977647,
+              0.8727475,
+              0.998147,
+              0.885347,
+              1.026347,
+              0.8943475
+            ]
+          },
+          "median_ms": {
+            "direct": 25.506546,
+            "matching": 0.93599725
+          },
+          "speedups": {
+            "direct/matching": 27.25066339671404
+          }
+        }
+      }
+    },
+    {
+      "name": "cycle-5",
+      "spec": "X : ~V : E\nY : X : E\nZ : Y : E\nW : Z : E\nV : W : E",
+      "calls_per_batch": 1,
+      "boxes": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "padded_cells": 248832,
+      "top_cells": 7776,
+      "graph": {
+        "orders": [
+          [
+            "python",
+            "cpp",
+            "flow"
+          ],
+          [
+            "python",
+            "flow",
+            "cpp"
+          ],
+          [
+            "cpp",
+            "python",
+            "flow"
+          ],
+          [
+            "cpp",
+            "flow",
+            "python"
+          ],
+          [
+            "flow",
+            "python",
+            "cpp"
+          ],
+          [
+            "flow",
+            "cpp",
+            "python"
+          ]
+        ],
+        "samples_ms": {
+          "python": [
+            967.057401,
+            886.71565,
+            884.808056,
+            907.515092,
+            906.100097,
+            908.44379
+          ],
+          "cpp": [
+            49.627446,
+            47.660652,
+            47.220753,
+            51.761439,
+            56.082726,
+            75.943965
+          ],
+          "flow": [
+            20.622336,
+            18.538143,
+            18.730141,
+            19.119141,
+            17.882244,
+            23.307128
+          ]
+        },
+        "median_ms": {
+          "python": 906.8075945,
+          "cpp": 50.6944425,
+          "flow": 18.924641
+        },
+        "speedups": {
+          "python/flow": 47.91676600364572,
+          "cpp/flow": 2.6787531927289927
+        }
+      },
+      "critical_counts": [
+        84,
+        231,
+        241,
+        120,
+        30,
+        3
+      ],
+      "pairs_by_degree": [
+        0,
+        7692,
+        24477,
+        29282,
+        15598,
+        3122
+      ],
+      "algebra": {
+        "F2": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              118.977232,
+              120.738526,
+              120.887526,
+              120.087629,
+              121.635624,
+              123.170919
+            ],
+            "matching": [
+              5.623783,
+              5.414883,
+              5.368683,
+              5.324383,
+              5.214184,
+              5.370083
+            ]
+          },
+          "median_ms": {
+            "direct": 120.813026,
+            "matching": 5.369383
+          },
+          "speedups": {
+            "direct/matching": 22.500355441211774
+          }
+        },
+        "F3": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              127.833805,
+              125.754611,
+              126.25531,
+              126.299209,
+              134.874083,
+              125.80031
+            ],
+            "matching": [
+              5.292884,
+              5.514983,
+              5.468783,
+              5.217184,
+              5.426484,
+              5.546383
+            ]
+          },
+          "median_ms": {
+            "direct": 126.2772595,
+            "matching": 5.4476335
+          },
+          "speedups": {
+            "direct/matching": 23.180204670523448
+          }
+        },
+        "F5": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              127.426905,
+              140.907064,
+              155.485419,
+              141.775661,
+              133.438387,
+              120.803027
+            ],
+            "matching": [
+              8.567274,
+              5.529483,
+              5.696982,
+              5.887782,
+              5.369883,
+              5.464083
+            ]
+          },
+          "median_ms": {
+            "direct": 137.1727255,
+            "matching": 5.6132325000000005
+          },
+          "speedups": {
+            "direct/matching": 24.437385321203067
+          }
+        },
+        "Z": {
+          "orders": [
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ],
+            [
+              "direct",
+              "matching"
+            ],
+            [
+              "matching",
+              "direct"
+            ]
+          ],
+          "samples_ms": {
+            "direct": [
+              491.188181,
+              507.108533,
+              493.313176,
+              553.66049,
+              532.374355,
+              540.70643
+            ],
+            "matching": [
+              8.704073,
+              11.237866,
+              9.73307,
+              10.399868,
+              10.341968,
+              11.102265
+            ]
+          },
+          "median_ms": {
+            "direct": 519.741444,
+            "matching": 10.370918
+          },
+          "speedups": {
+            "direct/matching": 50.11527851247113
+          }
+        }
+      }
+    }
+  ],
+  "memory": [
+    {
+      "name": "cycle-5",
+      "backend": "cpp",
+      "initial_peak_kib": 135408,
+      "peak_kib": 142064,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "cpp",
+      "initial_peak_kib": 135404,
+      "peak_kib": 142060,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "cpp",
+      "initial_peak_kib": 135120,
+      "peak_kib": 141776,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "flow",
+      "initial_peak_kib": 136120,
+      "peak_kib": 143800,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "flow",
+      "initial_peak_kib": 135140,
+      "peak_kib": 143204,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "flow",
+      "initial_peak_kib": 135384,
+      "peak_kib": 143576,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "python",
+      "initial_peak_kib": 135184,
+      "peak_kib": 147728,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "python",
+      "initial_peak_kib": 135732,
+      "peak_kib": 147892,
+      "vertices": 3
+    },
+    {
+      "name": "cycle-5",
+      "backend": "python",
+      "initial_peak_kib": 135644,
+      "peak_kib": 148060,
+      "vertices": 3
+    }
+  ]
+}

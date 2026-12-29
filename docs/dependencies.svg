@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 858" width="1360" height="858" role="img" aria-labelledby="title description">
+  <title id="title">CHomP-B dependency graph</title>
+  <desc id="description">Arrows point from each consumer to the code it uses. DSGRN uses PyCHomP and a copy of CHomP-B headers. The standalone Python extension wraps the CHomP-B C++ core. CMGDB uses its own CHomP and can optionally compile CHomP-B component traversal for cached graphs.</desc>
+  <defs>
+    <marker id="navy" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#405870"/></marker>
+    <marker id="teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#087767"/></marker>
+    <marker id="amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#9a5217"/></marker>
+    <style>
+      text {font-family:Inter,Arial,sans-serif;fill:#142d44}
+      .head {font-size:39px;font-weight:700;letter-spacing:-1px}
+      .node {font-size:26px;font-weight:700;letter-spacing:-0.4px}
+      .copy {font-size:19px;fill:#425970}
+      .arrow {fill:none;stroke-width:3;stroke-linejoin:round}
+      .edge {font-size:16px;font-weight:600;text-anchor:middle}
+      .cap {font-size:14px;letter-spacing:1.9px;font-weight:700;fill:#536a7c}
+      .mono {font-family:'DejaVu Sans Mono',monospace;font-size:19px}
+      .rule {stroke:#cedae0;stroke-width:1.2}
+      .teal {fill:#076d61}
+      .white {fill:#fff}
+      .soft {fill:#ddfaf1}
+      .box {fill:#fff;stroke:#c0ced6;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect width="1360" height="858" fill="#f6f9fa"/>
+  <text x="44" y="61" class="head">CHomP-B dependency graph</text>
+  <text x="45" y="98" class="copy">Arrows point from each application or binding to the code it uses.</text>
+  <path class="arrow" stroke="#9a5217" stroke-dasharray="7 5" marker-end="url(#amber)" d="M1012 54 H1070"/>
+  <text x="1088" y="60" class="copy" style="fill:#884511">Optional at build time</text>
+
+  <rect class="box" x="44" y="134" width="398" height="118" rx="12"/>
+  <rect class="box" x="481" y="134" width="398" height="118" rx="12"/>
+  <rect class="box" x="918" y="134" width="398" height="118" rx="12"/>
+  <text x="68" y="177" class="node">DSGRN</text>
+  <text x="68" y="210" class="copy">Rook fields, wall labels and pruning</text>
+  <text x="68" y="235" class="copy">Python API and native extension</text>
+  <text x="505" y="177" class="node teal">chomp_b</text>
+  <text x="505" y="210" class="copy">Standalone Python extension</text>
+  <text x="505" y="235" class="copy">pybind11 and NumPy</text>
+  <text x="942" y="177" class="node">CMGDB</text>
+  <text x="942" y="210" class="copy">Map graphs and index pairs</text>
+  <text x="942" y="235" class="copy">Python API and native extension</text>
+
+  <g class="arrow">
+    <path stroke="#405870" marker-end="url(#navy)" d="M182 252 V376"/>
+    <path stroke="#087767" marker-end="url(#teal)" d="M362 252 V267 Q362 278 373 278 H476 Q487 278 487 289 V376"/>
+    <path stroke="#087767" marker-end="url(#teal)" d="M680 252 V376"/>
+    <path stroke="#9a5217" stroke-dasharray="8 6" marker-end="url(#amber)" d="M998 252 V267 Q998 278 987 278 H884 Q873 278 873 289 V376"/>
+    <path stroke="#405870" marker-end="url(#navy)" d="M1178 252 V376"/>
+  </g>
+  <g class="edge">
+    <rect x="54" y="296" width="256" height="46" fill="#f6f9fa"/>
+    <text x="182" y="314">Build headers and</text><text x="182" y="335">runtime objects</text>
+    <rect x="380" y="298" width="212" height="44" fill="#f6f9fa"/>
+    <text x="487" y="315" class="teal">Eight copied</text><text x="487" y="336" class="teal">headers</text>
+    <rect x="611" y="298" width="138" height="44" fill="#f6f9fa"/>
+    <text x="680" y="315" class="teal">Wraps the</text><text x="680" y="336" class="teal">C++ core</text>
+    <rect x="770" y="298" width="206" height="44" fill="#f6f9fa"/>
+    <text x="873" y="315" style="fill:#884511">Cached graphs</text><text x="873" y="336" style="fill:#884511">SCC only</text>
+    <rect x="1050" y="296" width="256" height="46" fill="#f6f9fa"/>
+    <text x="1178" y="314">Bundled</text><text x="1178" y="335">C++ code</text>
+  </g>
+
+  <rect class="box" x="44" y="380" width="350" height="162" rx="12"/>
+  <rect x="418" y="380" width="524" height="162" rx="12" fill="#075f57"/>
+  <rect class="box" x="966" y="380" width="350" height="162" rx="12"/>
+  <text x="68" y="423" class="node">PyCHomP</text>
+  <text x="68" y="457" class="copy">pychomp2 1.1.2</text>
+  <text x="68" y="487" class="copy">Python graph and cell types</text>
+  <text x="68" y="517" class="copy">C++ connection matrix over F₂</text>
+  <text x="444" y="423" class="node white">CHomP-B</text>
+  <text x="914" y="421" class="edge soft" style="text-anchor:end">C++14 headers</text>
+  <text x="444" y="457" class="copy soft">Components, grading and cubical matching</text>
+  <text x="444" y="487" class="copy soft">Connection matrices over prime fields</text>
+  <text x="444" y="517" class="copy soft">Integral homology with Boost.Multiprecision</text>
+  <text x="990" y="423" class="node">CMGDB’s CHomP</text>
+  <text x="990" y="457" class="copy">Separate native implementation</text>
+  <text x="990" y="487" class="copy">Relative homology</text>
+  <text x="990" y="517" class="copy">Induced maps and indices</text>
+
+  <text x="44" y="600" class="node">DSGRN connection matrix by backend</text>
+  <text x="45" y="642" class="cap">BACKEND</text>
+  <text x="364" y="642" class="cap">IMPLEMENTATION</text>
+  <text x="974" y="642" class="cap">COEFFICIENTS</text>
+  <path class="rule" d="M44 657 H1316 M44 702 H1316 M44 747 H1316"/>
+  <rect x="44" y="748" width="1272" height="48" fill="#e1f1ec"/>
+  <text x="58" y="687" class="mono">python</text><text x="169" y="687" class="copy">(default)</text>
+  <text x="364" y="687" class="copy">PyCHomP via Python</text><text x="974" y="687" class="copy">Modulo 2</text>
+  <text x="58" y="732" class="mono">cpp</text>
+  <text x="364" y="732" class="copy">PyCHomP’s native C++ headers</text><text x="974" y="732" class="copy">Modulo 2</text>
+  <text x="58" y="780" class="mono teal" style="font-weight:700">chomp_b</text><text x="169" y="780" class="copy teal">(also flow)</text>
+  <text x="364" y="780" class="copy teal" style="font-weight:600">CHomP-B matching and reduction in C++</text><text x="974" y="780" class="copy teal" style="font-weight:600">Prime field, default 2</text>
+  <text x="45" y="832" class="copy">SCC means strongly connected components. Neither application imports the standalone chomp_b module.</text>
+</svg>

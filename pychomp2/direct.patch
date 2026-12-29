@@ -1,0 +1,53 @@
+--- a/_chomp/include/CubicalMorseMatching.h
++++ b/_chomp/include/CubicalMorseMatching.h
+@@ -21,6 +21,8 @@
+   CubicalMorseMatching ( std::shared_ptr<CubicalComplex> complex_ptr ) : complex_(complex_ptr) {
+     type_size_ = complex_ -> type_size();
+     graded_complex_.reset(new GradedComplex(complex_, [](Integer i){return 0;}));
++    include_fringe_ = true;
++    compute_critical_cells();
+   }
+ 
+   /// CubicalMorseMatching
+@@ -30,13 +32,22 @@
+       throw std::invalid_argument("CubicalMorseMatching must be constructed with a Cubical Complex");
+     }
+     type_size_ = complex_ -> type_size();
++    compute_critical_cells();
++  }
++
++private:
++  // The ungraded complex has wrapped boundaries. Only the graded
++  // construction uses the padded grid without its right fringe.
++  bool include_fringe_ = false;
++
++  void compute_critical_cells () {
+     Integer D = complex_ -> dimension();
+     Integer idx = 0;
+     begin_.resize(D+2);
+     for ( Integer d = 0; d <= D; ++ d) {
+       begin_[d] = idx;
+-      for ( auto v : (*complex_)(d) ) { // TODO: skip fringe cells
+-        if ( ! complex_ -> rightfringe(v) ) {
++      for ( auto v : (*complex_)(d) ) {
++        if ( include_fringe_ || ! complex_ -> rightfringe(v) ) {
+           if ( mate(v) == v ) { 
+             reindex_.push_back({v,idx});
+             ++idx;
+@@ -47,6 +58,7 @@
+     begin_[D+1] = idx;
+   }
+ 
++public:
+   /// critical_cells
+   std::pair<BeginType const&,ReindexType const&>
+   critical_cells ( void ) const {
+@@ -104,6 +116,8 @@
+       //if ( bit & maxcoords ) continue; // Don't connect fringe to acyclic part
+       Integer type_offset = complex_ -> type_size() * complex_ -> TS() [ shape ^ bit ];
+       Integer proposed_mate = position + type_offset;
++      // A fringe cell is critical and cannot be the mate of another cell.
++      if ( include_fringe_ && complex_ -> rightfringe(proposed_mate) ) continue;
+       if ( graded_complex_ -> value(proposed_mate) == graded_complex_ -> value(cell) && proposed_mate == mate_(proposed_mate, d) ) { 
+         return proposed_mate;
+       }
