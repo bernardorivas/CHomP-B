@@ -2,11 +2,32 @@
 
 CHomP-B 0.4.0, December 29, 2026
 
-**On the five-node cycle the complete DSGRN computation took 18.92 ms with `backend="chomp_b"`, 50.69 ms with `backend="cpp"` and 906.81 ms with Python.** All three returned the same labeled graph, transitions and filtration on the benchmark cases. The new path combines DSGRN's native rook rules with CHomP-B's signed cubical matching. The existing backends remain available. Python remains the default.
+## Native objects and end-to-end timings
+
+The five-node cycle took **9.97 ms** with the native `chomp_b` backend, **1.69×** faster than the same backend with PyCHomP return objects at DSGRN commit `5db3047`. The reference Python backend took 930.62 ms and the direct C++ PyCHomP backend took 48.05 ms. The new backend was 93.36× and 4.82× faster on this example, respectively.
+
+| Network | Python | cpp with headers | Previous chomp_b | Native chomp_b | Previous / native |
+|---|---:|---:|---:|---:|---:|
+| Self-activation | 0.2611 | 0.0510 | 0.0367 | 0.0187 | 1.96× |
+| Two-node cycle | 1.4234 | 0.1159 | 0.0726 | 0.0378 | 1.92× |
+| Three-node cycle | 11.0496 | 0.6538 | 0.3793 | 0.2263 | 1.68× |
+| Two-node cycle with terminal readout | 12.0117 | 0.7075 | 0.3976 | 0.2314 | 1.72× |
+| Four-node cycle | 99.1457 | 4.7702 | 2.1844 | 1.1874 | 1.84× |
+| Five-node cycle | 930.6244 | 48.0514 | 16.8606 | 9.9677 | 1.69× |
+
+The table reports median milliseconds per call, including creating and releasing the return objects. Each build ran six batches, one for each permutation of the three backends. The builds ran separately, pinned to logical CPU 3 of an Intel Core i9-9900K under WSL2 with Python 3.12.16. Each case uses parameter zero, level 3, gradient pruning, characteristic two and `sink_threshold="none"`. The parameter is prepared before timing. Wall time depends on the grid, CPU load and grading. The native API defers allocating Python adjacency dictionaries and evaluating individual lower-cell grades until requested. The timings exclude subsequent inspection.
+
+The median peak process memory for the five-node case fell from 134.52 to 128.12 MiB in three fresh processes per build. The median increase above the pre-call peak fell from 11.88 to 6.00 MiB.
+
+The `cpp` column uses the headers from PyCHomP 1.1.2 at build time. A separate isolated wheel with PyCHomP installed afterward took 252.34 ms for `cpp` and 9.65 ms for `chomp_b` on the same five-node case. The isolated wheel accesses PyCHomP's compiled connection matrix through its Python API and uses its on-demand grading. For direct C++ timings, install `setuptools wheel cmake pybind11 pychomp2==1.1.2` in the build environment and use `python -m pip install --no-build-isolation ../DSGRN`.
+
+The [new timing samples](native-objects-benchmark.json) include all three builds. The [benchmark driver](../tools/benchmark_rook.py) checks graph and grade agreement before timing. The [dependency diagram](dependencies.md) shows the optional PyCHomP path.
+
+## Earlier benchmark with PyCHomP return objects
 
 The archived timing data retain the original package and backend identifiers. The table uses the current name `chomp_b` for the backend recorded as `flow`.
 
-## Complete graph timings
+### Complete graph timings
 
 The table gives median milliseconds per call to `D.Blowup.ConleyMorseGraph(parameter, backend=...)` over six batches. The last two columns divide the other backend's median by the `chomp_b` median. The computation includes building the public Python return objects and discarding each result.
 

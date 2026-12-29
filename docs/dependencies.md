@@ -16,13 +16,15 @@ Both applications build from their own source distributions. Neither needs `pip 
 
 ## What DSGRN uses
 
-[ConleyMorseGraph](../../DSGRN/src/DSGRN/Blowup/ComputeMorseGraph.py) accepts a parameter or raw wall labels. The default backend is `python`. Both native backends use the same [rook rules](../../DSGRN/src/DSGRN/_dsgrn/include/Phase/RookFieldMap.hpp), CHomP-B component traversal and order reduction, and DSGRN pruning.
+[ConleyMorseGraph](../../DSGRN/src/DSGRN/Blowup/ComputeMorseGraph.py) accepts a parameter or raw wall labels. With no backend specified, DSGRN uses `chomp_b` without PyCHomP and `python` with it. Both native backends use the same [rook rules](../../DSGRN/src/DSGRN/_dsgrn/include/Phase/RookFieldMap.hpp), CHomP-B component traversal and order reduction, and DSGRN pruning.
 
 - `backend="python"` constructs the graph in Python and invokes PyCHomP's grading and connection matrix routines.
-- `backend="cpp"` computes the connection matrix in C++ using the headers supplied by PyCHomP.
+- `backend="cpp"` uses PyCHomP's C++ connection matrix, directly if the headers were present at build time or through PyCHomP's extension otherwise.
 - `backend="chomp_b"` uses CHomP-B for the filtered cubical matching and prime-field reduction. `backend="flow"` is a compatibility alias. The `prime` argument controls the ranks displayed on the graph. Use the standalone `chomp_b` module for integral homology.
 
-DSGRN still requires `pychomp2==1.1.2` at [build time](../../DSGRN/pyproject.toml) and [runtime](../../DSGRN/setup.py). It uses PyCHomP cell and graph objects on every path. Legacy JSON export also uses PyCHomP's connection matrix to recover its historical numbering. The [native dispatch](../../DSGRN/src/DSGRN/_dsgrn/include/Dynamics/RookConleyMorse.hpp) shows the two C++ matrix implementations side by side.
+The [build](../../DSGRN/pyproject.toml) and [base installation](../../DSGRN/setup.py) have no PyCHomP requirement. In `chomp_b`, the [native graph](../../DSGRN/src/DSGRN/_dsgrn/RookGraphViews.cpp) stays in C++ from rook construction through [component traversal and matching](../../DSGRN/src/DSGRN/_dsgrn/include/Dynamics/RookConleyMorse.hpp). The [cubical objects](../../DSGRN/src/DSGRN/_dsgrn/RookCubical.cpp) provide the padded grid and grading. Query functions and both JSON formats also work without PyCHomP.
+
+Install `DSGRN[pychomp]` for the reference backends, `DSGRN.BlowupGraph`, `DSGRN.SubdomainGraph` and explicit conversions such as `DSGRN.Blowup.as_pychomp(graded)`. The optional dependency is `pychomp2==1.1.2`.
 
 ## What CMGDB uses
 

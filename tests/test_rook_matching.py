@@ -136,11 +136,14 @@ def test_winding_torsion():
     ("X : ~Y : E\nY : X : E", 0),
     ("X : ~Z : E\nY : X : E\nZ : Y : E", 0),
 ])
-def test_dsgrn_adapters(spec, index):
+@pytest.mark.parametrize("backend", ["python", "chomp_b"])
+def test_dsgrn_adapters(spec, index, backend):
+    if backend == "python":
+        pytest.importorskip("pychomp")
     dsgrn = pytest.importorskip("DSGRN")
     network = dsgrn.Network(spec, sink_threshold="none")
     parameter = dsgrn.ParameterGraph(network).parameter(index)
-    _, graph, graded = dsgrn.Blowup.ConleyMorseGraph(parameter, backend="python")
+    _, graph, graded = dsgrn.Blowup.ConleyMorseGraph(parameter, backend=backend)
     direct = flow.rook_matching_from_graph(graph)
     from_grade = flow.rook_matching_from_dsgrn(graded)
     compare(flow.rook_from_graph(graph), direct)

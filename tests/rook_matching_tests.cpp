@@ -19,6 +19,12 @@ int main() {
     const RookMatching path({n}, line);
     check(path.grades() == CellGrades{{0, 0}, {1}});
     check(path.pair_grades()[1].size() == n - 2);
+    ChainEntries projected(2);
+    path.differential_mod_two([&](std::size_t degree, std::size_t row, std::size_t column, unsigned char value) {
+        projected.at(degree).emplace_back(row, column, value);
+    });
+    std::sort(projected[1].begin(), projected[1].end());
+    check(projected == ChainEntries{{}, {{0, 0, 1}, {1, 0, 1}}});
     for (std::int64_t prime : {2, 3, 5, 2147483647}) {
         const auto cm = path.connection_matrix(prime);
         check(cm.boundary == ChainEntries{{}, {{0, 0, 1}, {1, 0, prime - 1}}});

@@ -1,5 +1,7 @@
 """Check the shared primitives against the actual graph and complex interfaces."""
 
+from importlib.util import find_spec
+
 import pytest
 
 import chomp_b as flow
@@ -16,7 +18,9 @@ import chomp_b as flow
 def test_dsgrn_rook_grading(counts, labels, prune):
     dsgrn = pytest.importorskip("DSGRN")
     options = dict(num_thresholds=counts, labelling=labels, prune_grad=prune)
-    reference, graph, grading = dsgrn.Blowup.ConleyMorseGraph(**options, backend="python")
+    has_reference = find_spec("pychomp") is not None
+    backend = "python" if has_reference else "chomp_b"
+    reference, graph, grading = dsgrn.Blowup.ConleyMorseGraph(**options, backend=backend)
     cells = graph.complex()
     start = cells.size() - cells.size(cells.dimension())
     adjacency = graph.adjacency_lists()
@@ -31,7 +35,7 @@ def test_dsgrn_rook_grading(counts, labels, prune):
     covers = comp.restrict([v in selected for v in range(len(comp.dag))]).covers
     edges = {(v, u) for v in selected for u in covers[v]}
     assert edges == set(reference.edges())
-    for backend in ("cpp", "chomp_b", "flow"):
+    for backend in (("cpp", "chomp_b", "flow") if has_reference else ("flow",)):
         native, _, native_grading = dsgrn.Blowup.ConleyMorseGraph(**options, backend=backend)
         assert native.vertices() == selected and set(native.edges()) == edges
         assert all(native.vertex_label(v) == reference.vertex_label(v) for v in selected)

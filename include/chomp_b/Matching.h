@@ -102,6 +102,13 @@ public:
         }, emit);
     }
 
+    // Stream the projected differential in the original critical-cell
+    // order, before the algebraic reduction reorders generators by grade.
+    template<class Emit>
+    void differential_mod_two(Emit emit) const {
+        project<unsigned char>([](unsigned char& a, unsigned char b, int) { a ^= b; }, emit);
+    }
+
     // After geometric matching the residual same-grade differential may
     // still be nonzero. Apply ordinary filtered algebra only to this part.
     ConnectionMatrix connection_matrix(Grade prime, bool include_empty_grades = true) const {
@@ -111,7 +118,7 @@ public:
             entries[d].emplace_back(i, j, coefficient);
         };
         if (prime == 2) {
-            project<unsigned char>([](unsigned char& a, unsigned char b, int) { a ^= b; }, emit);
+            differential_mod_two(emit);
         } else {
             project<Grade>([prime](Grade& a, Grade b, int sign) {
                 a += sign * b;

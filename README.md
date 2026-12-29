@@ -61,7 +61,7 @@ For an existing cached CMGDB graph, call `chomp_b.csr_components(*map_graph.csr_
 
 ## Cubical Morse matching
 
-Use `backend="chomp_b"` in a rebuilt DSGRN for the complete C++ rook and CHomP-B pipeline. The installed DSGRN extension contains the relevant headers. To reuse the geometric matching across coefficient fields, build a transition graph and pass it to this library.
+Use `backend="chomp_b"` in a rebuilt DSGRN for the complete C++ rook and CHomP-B pipeline. DSGRN compiles the relevant headers into its extension. Its native graph and graded complex work with the adapters below without PyCHomP. To reuse the geometric matching across coefficient fields, build a transition graph and pass it to this library.
 
 ```python
 import DSGRN as D
@@ -108,7 +108,7 @@ import DSGRN as D
 import chomp_b
 
 stg = D.Blowup.CubicalBlowupGraph(
-    num_thresholds=[1], labelling=[0, 0], backend="cpp"
+    num_thresholds=[1], labelling=[0, 0], backend="chomp_b"
 )
 chains = chomp_b.rook_from_graph(stg)
 for p in (2, 3, 5):
@@ -125,7 +125,7 @@ For the same signed chains the integral interface returns groups at every grade,
 import DSGRN as D
 import chomp_b
 
-stg = D.Blowup.CubicalBlowupGraph(num_thresholds=[1], labelling=[0, 0], backend="cpp")
+stg = D.Blowup.CubicalBlowupGraph(num_thresholds=[1], labelling=[0, 0], backend="chomp_b")
 chains = chomp_b.rook_from_graph(stg)
 local = chains.integral_by_grade()
 model = chains.integral_filtration()
@@ -157,7 +157,7 @@ The equivalent C++ entry points are in [Cubical.h](include/chomp_b/Cubical.h), [
 These commands assume sibling `DSGRN` and `CMGDB` source trees, their native build dependencies, Python development headers, Boost serialization and thread libraries, and an activated virtual environment. Use Python 3.12 for the tested configuration. Run the CMake build outside either application checkout.
 
 ```sh
-uv pip install . ../DSGRN pybind11 pytest
+uv pip install . '../DSGRN[pychomp]' pybind11 pytest
 uv pip install ../CMGDB -Ccmake.define.CMGDB_USE_SHARED_SCC=ON
 python tools/check_copies.py
 cmake -S . -B build/integration -DCHOMP_B_INTEGRATION=ON -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$(command -v python)"

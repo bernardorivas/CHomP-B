@@ -112,10 +112,13 @@ def test_direct_graph_without_characteristic_two_reduction(monkeypatch):
     assert result.boundary[1] == [(0, 0, 1), (1, 0, 4)]
 
 
-def test_signed_scalar_connections():
+@pytest.mark.parametrize("backend", ["cpp", "chomp_b"])
+def test_signed_scalar_connections(backend):
     dsgrn = pytest.importorskip("DSGRN")
+    if backend == "cpp":
+        pytest.importorskip("pychomp")
     graph, _, graded = dsgrn.Blowup.ConleyMorseGraph(
-        num_thresholds=[1], labelling=[0, 0], backend="cpp")
+        num_thresholds=[1], labelling=[0, 0], backend=backend)
     chains = flow.rook_from_dsgrn(graded)
     cells = graded.complex()
     top = [graded.value(x) for x in cells(1)]
